@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>صفحة لؤي الشخصية | معرض الأعمال والخدمات</title>
+
+    <meta name="description"
+          content="LOUAY PROGRAM - موقع لؤي لعرض المشاريع والخدمات في البرمجة والتصميم.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background: #080808;
+            color: #fff;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 8, 8, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #00aaff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #bbb;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #00aaff;
+        }
+
+        .hero {
+            min-height: 88vh;
+            max-width: 1100px;
+            margin: auto;
+            padding: 80px 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 16px;
+            border: 1px solid #333;
+            border-radius: 30px;
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 8vw, 85px);
+            line-height: 1;
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            color: #00aaff;
+        }
+
+        .hero p {
+            color: #aaa;
+            font-size: 19px;
+            max-width: 650px;
+            margin: 0 auto 35px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #00aaff;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 170, 255, 0.25);
+        }
+
+        .btn-secondary {
+            border: 1px solid #333;
+            color: #ddd;
+        }
+
+        .btn-secondary:hover {
+            border-color: #00aaff;
+            color: #00aaff;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 90px 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #888;
+        }
+
+        .about {
+            background: #0e0e0e;
+            border: 1px solid #1d1d1d;
+            border-radius: 25px;
+            padding: 45px;
+        }
+
+        .about p {
+            color: #aaa;
+            font-size: 17px;
+            text-align: center;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .skill {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-5px);
+            border-color: #00aaff;
+        }
+
+        .skill .icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .skill h3 {
+            margin-bottom: 5px;
+        }
+
+        .skill p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .project {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 18px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-5px);
+            border-color: #00aaff;
+        }
+
+        .project-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .project h3 {
+            margin-bottom: 10px;
+        }
+
+        .project p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            font-size: 12px;
+            color: #00aaff;
+            background: #06151d;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service {
+            background: #0e0e0e;
+            border: 1px solid #222;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .service-icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .service h3 {
+            margin-bottom: 10px;
+        }
+
+        .service p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .contact {
+            text-align: center;
+            background: linear-gradient(145deg, #0e0e0e, #111);
+            border: 1px solid #222;
+            border-radius: 25px;
+            padding: 55px 25px;
+        }
+
+        .contact p {
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            border-top: 1px solid #222;
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .skills {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects,
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 80vh;
+                padding-top: 60px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .about {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+
+            <div class="logo">
+                LOUAY <span>PROGRAM</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">من أنا</a></li>
+                <li><a href="#skills">مهاراتي</a></li>
+                <li><a href="#projects">مشاريعي</a></li>
+                <li><a href="#services">خدماتي</a></li>
+                <li><a href="#contact">تواصل</a></li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🚀 أهلاً بك في LOUAY PROGRAM
+            </div>
+
+            <h1>
+                أنا <span>LOUAY</span>
+            </h1>
+
+            <p>
+                مطور ومهتم بالبرمجة والتصميم والتكنولوجيا.
+                أبني أفكارًا ومشاريع رقمية وأتعلم كل يوم شيئًا جديدًا.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#projects" class="btn btn-primary">
+                    🚀 شاهد مشاريعي
+                </a>
+
+                <a href="#contact" class="btn btn-secondary">
+                    📩 تواصل معي
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <section id="about">
+
+        <div class="section-title">
+            <h2>من أنا؟</h2>
+            <p>تعرف أكثر على LOUAY PROGRAM</p>
+        </div>
+
+        <div class="about">
+
+            <p>
+                أنا لؤي، مهتم بعالم البرمجة والتصميم والتكنولوجيا.
+                أحب تجربة أفكار جديدة وبناء مواقع ومشاريع رقمية،
+                وأسعى إلى تطوير مهاراتي وتحويل أفكاري إلى مشاريع حقيقية.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section id="skills">
+
+        <div class="section-title">
+            <h2>مهاراتي واهتماماتي</h2>
+            <p>الأشياء التي أتعلمها وأعمل عليها</p>
+        </div>
+
+        <div class="skills">
+
+            <div class="skill">
+                <div class="icon">💻</div>
+                <h3>البرمجة</h3>
+                <p>بناء وتطوير المواقع والمشاريع.</p>
+            </div>
+
+            <div class="skill">
+                <div class="icon">🎨</div>
+                <h3>التصميم</h3>
+                <p>تصميم واجهات وأفكار إبداعية.</p>
+            </div>
+
+            <div class="skill">
+                <div class="icon">🤖</div>
+                <h3>الذكاء الاصطناعي</h3>
+                <p>استكشاف أدوات وتقنيات AI.</p>
+            </div>
+
+            <div class="skill">
+                <div class="icon">🚗</div>
+                <h3>السيارات</h3>
+                <p>اهتمام بعالم السيارات وتقنياتها.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="projects">
+
+        <div class="section-title">
+            <h2>مشاريعي</h2>
+            <p>بعض المشاريع التي أعمل عليها</p>
+        </div>
+
+        <div class="projects">
+
+            <div class="project">
+                <div class="project-icon">🌐</div>
+                <h3>LOUAY PROGRAM</h3>
+                <p>
+                    هذا الموقع الشخصي الذي يمثل بداية مشروعي في عالم الويب.
+                </p>
+                <span class="project-tag">HTML + CSS</span>
+            </div>
+
+            <div class="project">
+                <div class="project-icon">🚀</div>
+                <h3>مشروع قادم</h3>
+                <p>
+                    مشروع جديد قيد التطوير. سيتم نشر التفاصيل قريبًا.
+                </p>
+                <span class="project-tag">Coming Soon</span>
+            </div>
+
+            <div class="project">
+                <div class="project-icon">💡</div>
+                <h3>فكرة جديدة</h3>
+                <p>
+                    أعمل على تطوير أفكار رقمية جديدة وتحويلها إلى مشاريع.
+                </p>
+                <span class="project-tag">In Progress</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="services">
+
+        <div class="section-title">
+            <h2>خدماتي</h2>
+            <p>الخدمات التي يمكن تطويرها مستقبلاً</p>
+        </div>
+
+        <div class="services">
+
+            <div class="service">
+                <div class="service-icon">🌐</div>
+                <h3>تصميم مواقع</h3>
+                <p>
+                    إنشاء صفحات ومواقع ويب بسيطة ومتجاوبة.
+                </p>
+            </div>
+
+            <div class="service">
+                <div class="service-icon">🎨</div>
+                <h3>تصميم</h3>
+                <p>
+                    إنشاء تصاميم رقمية وأفكار بصرية.
+                </p>
+            </div>
+
+            <div class="service">
+                <div class="service-icon">🛠️</div>
+                <h3>تطوير وتحسين</h3>
+                <p>
+                    تحسين وتعديل المواقع والمشاريع الموجودة.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="contact">
+
+        <div class="contact">
+
+            <div class="section-title">
+                <h2>تواصل معي 📩</h2>
+                <p>
+                    لديك فكرة أو مشروع؟ يمكننا تطويرها معًا.
+                </p>
+            </div>
+
+            <div class="buttons">
+
+                <a
+                    href="mailto:loay60598@gmail.com"
+                    class="btn btn-primary">
+                    ✉️ إرسال رسالة
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 LOUAY PROGRAM — جميع الحقوق محفوظة
+    </footer>
+
+</body>
+</html>
